@@ -26,8 +26,8 @@ Personal developer portfolio built with HTML, CSS and vanilla JavaScript.
 
 1. Push this repo to GitHub
 2. Go to **Settings → Pages**
-3. Source: **Deploy from a branch** → branch `main`, folder `/ (root)`
-4. Your site will be live at `https://domin-flame.github.io/<repo-name>/`
+3. Source: **Deploy from a branch** → branch , folder 
+4. Your site will be live at 
 
 ## Local dev
 Just open `Portfolio.html` in a browser — no build step needed.

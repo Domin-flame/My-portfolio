@@ -137,12 +137,12 @@ async function loadArticles() {
   const lang = currentLang;
   const readLabel   = lang === "fr" ? "Lire l'article →" : "Read article →";
   const errorLabel  = lang === "fr"
-    ? "Impossible de charger les articles pour l'instant. <a href='https://dominicblog.me' target='_blank'>Visiter le blog →</a>"
-    : "Couldn't load articles right now. <a href='https://dominicblog.me' target='_blank'>Visit the blog →</a>";
+    ? "Impossible de charger les articles pour l'instant. <a href='https://blog.dominicblog.me' target='_blank'>Visiter le blog →</a>"
+    : "Couldn't load articles right now. <a href='https://blog.dominicblog.me' target='_blank'>Visit the blog →</a>";
 
   try {
     const res = await fetch(
-      "https://dominicblog.me/wp-json/wp/v2/posts?per_page=3&_fields=id,title,excerpt,date,link,featured_media,_links",
+      "https://blog.dominicblog.me/wp-json/wp/v2/posts?per_page=3&_fields=id,title,excerpt,date,link,featured_media,_links",
       { signal: AbortSignal.timeout(6000) }
     );
 
@@ -155,7 +155,7 @@ async function loadArticles() {
     if (mediaIds.length) {
       await Promise.all(mediaIds.map(async id => {
         try {
-          const r = await fetch(`https://dominicblog.me/wp-json/wp/v2/media/${id}?_fields=id,source_url`, { signal: AbortSignal.timeout(4000) });
+          const r = await fetch(`https://blog.dominicblog.me/wp-json/wp/v2/media/${id}?_fields=id,source_url`, { signal: AbortSignal.timeout(4000) });
           if (r.ok) { const m = await r.json(); mediaMap[id] = m.source_url; }
         } catch {}
       }));
